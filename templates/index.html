@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishGuard — Phishing Email Detection System</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ── HEADER ─────────────────────────────────────────────────────────────── -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-block">
+      <div class="logo-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <rect x="2" y="2" width="32" height="32" rx="8" stroke="var(--accent)" stroke-width="2"/>
+          <path d="M6 12 L18 20 L30 12" stroke="var(--accent)" stroke-width="2" fill="none"/>
+          <path d="M6 12 L6 26 L30 26 L30 12" stroke="var(--accent)" stroke-width="1.5" fill="none"/>
+          <circle cx="26" cy="10" r="5" fill="var(--danger)" stroke="var(--bg)" stroke-width="2"/>
+          <text x="26" y="14" text-anchor="middle" font-size="7" fill="var(--bg)" font-weight="bold">!</text>
+        </svg>
+      </div>
+      <div>
+        <h1 class="logo-text">PhishGuard</h1>
+        <p class="logo-sub">Email Threat Detection System</p>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <a href="#analyzer" class="nav-link active">Analyzer</a>
+      <a href="#history-section" class="nav-link">History</a>
+      <a href="#awareness" class="nav-link">Awareness</a>
+    </nav>
+    <div class="header-badge">
+      <span class="badge-dot"></span>System Online
+    </div>
+  </div>
+</header>
+
+<!-- ── HERO ───────────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-tag">AI-Powered Detection</div>
+      <h2 class="hero-title">Detect Phishing<br><span class="hero-accent">Before It Strikes</span></h2>
+      <p class="hero-desc">Combine rule-based heuristics, machine learning, and URL reputation checks to classify emails as Safe, Suspicious, or Phishing in seconds.</p>
+      <div class="hero-stats">
+        <div class="stat-pill"><span class="stat-n">3</span>Detection Engines</div>
+        <div class="stat-pill"><span class="stat-n">ML</span>Classifier</div>
+        <div class="stat-pill"><span class="stat-n">∞</span>URL Checks</div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="threat-meter">
+        <div class="threat-label">Threat Level</div>
+        <div class="meter-track">
+          <div class="meter-fill" id="heroMeter" style="width:0%"></div>
+        </div>
+        <div class="meter-ticks">
+          <span>SAFE</span><span>SUSPICIOUS</span><span>PHISHING</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ANALYZER ────────────────────────────────────────────────────────────── -->
+<main id="analyzer" class="main-grid">
+
+  <!-- Input panel -->
+  <section class="panel input-panel">
+    <div class="panel-header">
+      <span class="panel-icon">✉</span>
+      <h3>Email Input</h3>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab active" data-tab="paste">Paste Text</button>
+      <button class="tab" data-tab="upload">Upload File</button>
+    </div>
+
+    <!-- Paste tab -->
+    <div class="tab-content active" id="tab-paste">
+      <label class="field-label">Email Content</label>
+      <textarea id="emailText" placeholder="Paste the full email here, including headers if available.
+
+Example:
+From: support@amaz0n-security.com
+Subject: Urgent: Verify Your Account
+Date: Mon, 01 Jan 2024 09:00:00 +0000
+
+Dear Customer,
+Your account has been suspended. Verify immediately..."></textarea>
+      <div class="sample-btns">
+        <span class="sample-label">Try sample:</span>
+        <button class="btn-ghost" onclick="loadSample('phishing')">Phishing Email</button>
+        <button class="btn-ghost" onclick="loadSample('safe')">Safe Email</button>
+        <button class="btn-ghost" onclick="loadSample('suspicious')">Suspicious Email</button>
+      </div>
+    </div>
+
+    <!-- Upload tab -->
+    <div class="tab-content" id="tab-upload">
+      <div class="upload-zone" id="dropZone">
+        <div class="upload-icon">📎</div>
+        <p>Drop your <code>.eml</code> or <code>.txt</code> file here</p>
+        <p class="upload-sub">or</p>
+        <label class="btn-primary" style="cursor:pointer">
+          Browse Files
+          <input type="file" id="fileInput" accept=".eml,.txt" style="display:none">
+        </label>
+        <div id="fileChosen" class="file-chosen"></div>
+      </div>
+    </div>
+
+    <button class="btn-analyze" id="analyzeBtn" onclick="analyzeEmail()">
+      <span class="btn-scan-icon">⚡</span>
+      Analyze Email
+    </button>
+
+    <div class="spinner-wrap" id="spinner">
+      <div class="spinner"></div>
+      <span>Scanning email...</span>
+    </div>
+  </section>
+
+  <!-- Results panel -->
+  <section class="panel results-panel" id="resultsPanel">
+    <div class="panel-header">
+      <span class="panel-icon">📊</span>
+      <h3>Analysis Report</h3>
+      <button class="btn-copy" id="copyBtn" onclick="copyReport()" title="Copy JSON report">⎘ Copy</button>
+      <button class="btn-dl"   id="dlBtn"   onclick="downloadPDF()" title="Download PDF report">⬇ PDF</button>
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">🔍</div>
+      <p>Submit an email to see the analysis report.</p>
+    </div>
+
+    <div id="reportContent" style="display:none">
+
+      <!-- Verdict banner -->
+      <div class="verdict-banner" id="verdictBanner">
+        <div class="verdict-icon" id="verdictIcon"></div>
+        <div class="verdict-text">
+          <div class="verdict-label">Final Classification</div>
+          <div class="verdict-value" id="verdictValue"></div>
+        </div>
+        <div class="risk-badge" id="riskBadge">
+          <div class="risk-num" id="riskNum">0</div>
+          <div class="risk-label">Risk Score</div>
+        </div>
+      </div>
+
+      <!-- Score bar -->
+      <div class="score-bar-wrap">
+        <div class="score-track">
+          <div class="score-fill" id="scoreFill"></div>
+          <div class="score-markers">
+            <span style="left:0%">0</span>
+            <span style="left:40%">4</span>
+            <span style="left:70%">7</span>
+            <span style="left:100%">10+</span>
+          </div>
+        </div>
+        <div class="score-zones">
+          <span class="zone safe">SAFE (&lt;4)</span>
+          <span class="zone suspicious">SUSPICIOUS (4-6)</span>
+          <span class="zone phishing">PHISHING (7+)</span>
+        </div>
+      </div>
+
+      <!-- Detail cards -->
+      <div class="detail-grid">
+
+        <div class="detail-card">
+          <div class="detail-card-title">📧 Sender Info</div>
+          <div class="detail-row">
+            <span class="dr-key">Sender:</span>
+            <span class="dr-val" id="dSender">—</span>
+          </div>
+          <div class="detail-row">
+            <span class="dr-key">Domain:</span>
+            <span class="dr-val" id="dDomain">—</span>
+          </div>
+          <div class="detail-row">
+            <span class="dr-key">Subject:</span>
+            <span class="dr-val" id="dSubject">—</span>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-card-title">🤖 ML Prediction</div>
+          <div class="ml-gauge" id="mlGauge">
+            <div class="ml-label" id="mlLabel">—</div>
+            <div class="ml-bar-track">
+              <div class="ml-bar-fill" id="mlBarFill"></div>
+            </div>
+            <div class="ml-conf" id="mlConf">—% confidence</div>
+          </div>
+        </div>
+
+        <div class="detail-card full-width">
+          <div class="detail-card-title">🔗 Detected URLs</div>
+          <div id="urlList" class="url-list">—</div>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-card-title">🎯 Phishing Keywords</div>
+          <div id="kwList" class="kw-list">—</div>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-card-title">📎 Attachments</div>
+          <div id="attList">—</div>
+        </div>
+
+      </div>
+
+      <!-- Reasons -->
+      <div class="reasons-block" id="reasonsBlock">
+        <div class="reasons-title">⚠️ Detection Reasons</div>
+        <ul class="reasons-list" id="reasonsList"></ul>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ── HISTORY ─────────────────────────────────────────────────────────────── -->
+<section id="history-section" class="history-section">
+  <div class="section-header">
+    <h3>📋 Analysis History</h3>
+    <button class="btn-ghost" onclick="loadHistory()">↻ Refresh</button>
+  </div>
+  <div class="history-table-wrap">
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>Timestamp</th>
+          <th>Sender</th>
+          <th>Subject</th>
+          <th>Risk Score</th>
+          <th>Verdict</th>
+        </tr>
+      </thead>
+      <tbody id="historyBody">
+        <tr><td colspan="5" class="empty-row">No history yet. Analyze an email to populate.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── AWARENESS ───────────────────────────────────────────────────────────── -->
+<section id="awareness" class="awareness-section">
+  <div class="awareness-header">
+    <h3>🛡️ Phishing Awareness Center</h3>
+    <p>Learn to recognize and avoid phishing attacks</p>
+  </div>
+
+  <div class="awareness-grid">
+
+    <div class="aware-card">
+      <div class="aware-icon">🎣</div>
+      <h4>What is Phishing?</h4>
+      <p>Phishing is a cyberattack where criminals impersonate legitimate organizations via email, SMS, or phone calls to steal sensitive data — passwords, credit card numbers, or login credentials.</p>
+    </div>
+
+    <div class="aware-card">
+      <div class="aware-icon">⚠️</div>
+      <h4>Common Techniques</h4>
+      <ul>
+        <li><strong>Spear Phishing</strong> — Targeted attacks using personal info</li>
+        <li><strong>Clone Phishing</strong> — Copies of legitimate emails with malicious links</li>
+        <li><strong>Whaling</strong> — Targeting executives or high-value individuals</li>
+        <li><strong>Smishing</strong> — Phishing via SMS messages</li>
+        <li><strong>Vishing</strong> — Voice call phishing attacks</li>
+      </ul>
+    </div>
+
+    <div class="aware-card">
+      <div class="aware-icon">🚩</div>
+      <h4>Red Flags to Watch</h4>
+      <ul>
+        <li>Urgent language creating panic ("Act within 24 hours!")</li>
+        <li>Mismatched or suspicious sender domains</li>
+        <li>Generic greetings ("Dear Customer")</li>
+        <li>Unexpected requests for credentials</li>
+        <li>Hovering reveals different URLs than displayed</li>
+        <li>Poor grammar or unusual formatting</li>
+      </ul>
+    </div>
+
+    <div class="aware-card">
+      <div class="aware-icon">✅</div>
+      <h4>How to Stay Safe</h4>
+      <ul>
+        <li>Never click links in unexpected emails — go directly to the website</li>
+        <li>Enable two-factor authentication on all accounts</li>
+        <li>Verify sender identity by calling the organization directly</li>
+        <li>Keep software and security tools updated</li>
+        <li>Use a password manager to detect fake login pages</li>
+        <li>Report suspicious emails to your IT/security team</li>
+      </ul>
+    </div>
+
+    <div class="aware-card highlight-card">
+      <div class="aware-icon">📊</div>
+      <h4>Phishing By the Numbers</h4>
+      <div class="stats-grid">
+        <div class="stat-block"><span class="big-num">3.4B</span><span>phishing emails sent daily</span></div>
+        <div class="stat-block"><span class="big-num">36%</span><span>of breaches involve phishing</span></div>
+        <div class="stat-block"><span class="big-num">$17,700</span><span>lost per minute to phishing</span></div>
+        <div class="stat-block"><span class="big-num">97%</span><span>of users can't identify a phishing email</span></div>
+      </div>
+    </div>
+
+    <div class="aware-card">
+      <div class="aware-icon">🔬</div>
+      <h4>How PhishGuard Detects Threats</h4>
+      <div class="tech-list">
+        <div class="tech-item">
+          <span class="tech-dot safe"></span>
+          <span><strong>Rule Engine</strong> — Keyword patterns, domain trust lists, typosquat detection</span>
+        </div>
+        <div class="tech-item">
+          <span class="tech-dot suspicious"></span>
+          <span><strong>ML Classifier</strong> — TF-IDF vectorizer + Logistic Regression trained on phishing corpus</span>
+        </div>
+        <div class="tech-item">
+          <span class="tech-dot phishing"></span>
+          <span><strong>URL Reputation</strong> — VirusTotal API + local domain analysis</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <p>PhishGuard — Phishing Email Detection & Awareness System</p>
+  <p class="footer-sub">Built with Flask · scikit-learn · Python · FUTURE_CS_02</p>
+</footer>
+
+<script src="/static/main.js"></script>
+</body>
+</html>

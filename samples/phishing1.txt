@@ -1,0 +1,38 @@
+From: security-team@amaz0n-verify.tk
+To: victim@example.com
+Subject: URGENT: Your Amazon Account Has Been Suspended - Verify Immediately
+Date: Mon, 15 Jan 2024 08:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+
+Dear Valued Amazon Customer,
+
+We have detected UNAUTHORIZED access to your Amazon account from an unknown device.
+Your account has been TEMPORARILY SUSPENDED for your protection.
+
+ACTION REQUIRED: You must verify your account within 24 HOURS to avoid PERMANENT suspension.
+
+Click the link below to verify your identity immediately:
+http://amaz0n-account-security-verify.tk/login?token=a3f9x&redirect=true
+http://paypal-billing-update.ml/update-payment
+
+Additionally, your billing information needs to be updated:
+http://secure-amazon-checkout.xyz/billing/confirm
+
+WARNING: Failure to verify will result in:
+- Permanent account suspension
+- Loss of all purchase history
+- Inability to access Amazon Prime benefits
+
+Please update your password and security details NOW:
+http://amazon-password-reset.top/reset?urgent=true
+
+This is an automated security alert. Do not ignore this message.
+Verify your account immediately to restore full access.
+
+Note: This email was sent to you because unusual login activity was detected.
+For security reasons, please do not forward this email.
+
+Amazon Security Team
+© Amazon.com Inc. All rights reserved.
+Attachments: invoice_87234.exe, account_details.zip

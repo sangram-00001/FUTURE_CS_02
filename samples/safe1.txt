@@ -1,0 +1,38 @@
+From: noreply@github.com
+To: developer@example.com
+Subject: [GitHub Actions] Build successful: main branch
+Date: Tue, 16 Jan 2024 14:22:33 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+
+Hi there,
+
+Your GitHub Actions workflow completed successfully.
+
+Repository: yourorg/awesome-project
+Branch: main
+Workflow: CI/CD Pipeline
+Status: ✓ SUCCESS
+Duration: 2m 34s
+Triggered by: Push by developer@example.com
+
+Workflow run details:
+https://github.com/yourorg/awesome-project/actions/runs/7654321
+
+Steps completed:
+✓ Checkout code
+✓ Setup Node.js 20
+✓ Install dependencies
+✓ Run linter
+✓ Run unit tests (47 passed, 0 failed)
+✓ Build application
+✓ Deploy to staging
+
+Your pull request #89 has been automatically deployed to the staging environment.
+You can preview your changes at: https://staging.yourapp.com
+
+If you have questions about this workflow, please visit our documentation:
+https://docs.github.com/en/actions
+
+Thank you for using GitHub!
+The GitHub Team
